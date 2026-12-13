@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch-Window Radar — when to farm, not just what</title>
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span><div>
+    <h1>Launch-Window Radar</h1>
+    <p class="tag">Every eligible pre-token protocol, ranked by implied value <em>and</em> placed in a farming window — so you know what to farm now, what to seed, and what to ignore.</p>
+  </div></div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel">
+  <div class="panel-head"><h2>The window timeline</h2>
+  <p>Readiness (0–100) blends age in the typical pre-launch band, TVL scale, 7-day momentum, how often the category already tokenises, and chain breadth. It ranks <strong>farming urgency</strong> — it does not predict that a token will launch, or when. Click a window to filter.</p></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="panel board-panel">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name, category, chain…" aria-label="Search">
+    <select id="fwindow" aria-label="Window"><option value="">All windows</option></select>
+    <select id="fcat" aria-label="Category"><option value="">All categories</option></select>
+    <label class="check"><input type="checkbox" id="fwatch"> Watchlist only (40)</label>
+    <select id="sort" aria-label="Sort">
+      <option value="rank">Sort: implied value</option>
+      <option value="readiness">Sort: readiness</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="change">Sort: 7d change</option>
+      <option value="bull">Sort: bull case</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Window</th><th class="num">Implied value</th>
+      <th class="num">Bear – Bull</th><th class="num">TVL</th><th class="num">7d</th>
+      <th class="num">Age</th><th>Readiness</th><th></th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <p class="note">Implied value = TVL × category multiple (shrunk median mcap/TVL of live-token peers) × momentum × age × breadth adjustments. It is this board's claim, not a market price. Protocols that already trade a token are set aside as comparables, never ranked.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Category cadence — where tokens actually happen</h2>
+  <p>Share of each category that already trades a token, with the shrunk median mcap/TVL multiple used for valuation. Thin categories are shrunk toward the global median.</p></div>
+  <div class="cadence" id="cadence"></div>
+</section>
+
+<section class="panel method">
+  <h2>Method, in the open</h2>
+  <div class="cols">
+    <div><h3>Who is on the board</h3><p>All snapshot protocols that record no token and are not a wrapped, staked or bridged product of one that trades, excluding CEX/bridge/liquid-staking categories and exchange-branded products. That keeps the full eligible set — the house watchlist (≥$50M) is a floor, never a ceiling — and every watchlist protocol is included.</p></div>
+    <div><h3>Implied value</h3><p>Category multiple = median market-cap/TVL of live-token protocols in the same category, shrunk toward the global median by n/(n+4) so thin categories cannot dominate. Momentum adjusts ±21% max from 7-day TVL change; age adds a longevity premium saturating near +16%; each doubling of chain count adds 2.5%. Bear/bull use the category multiple's p25/p75.</p></div>
+    <div><h3>Readiness &amp; windows</h3><p>30% age-band fit (peak ≈2.4 years), 26% TVL scale (log), 18% momentum (parabolic growth is penalised), 16% category cadence, 10% chain breadth. Windows A–D turn that score into an action: farm now, build, seed, or wait for a trigger.</p></div>
+    <div><h3>Limits</h3><p>One sealed snapshot; listed_at is when DefiLlama began tracking, not founding; a protocol may have a token its record does not carry. Farm plans are generic by category with size tiers — always verify the official app and terms before depositing.</p></div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail"></aside>
+
+<footer id="footer"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body></html>
